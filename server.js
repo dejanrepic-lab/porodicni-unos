@@ -1,4 +1,5 @@
 const { versionPublicAssets } = require('./lib/public-assets');
+const { securityHeaders, immutableVersionedAssets } = require('./lib/security-headers');
 const Surnames = require('./public/surnames');
 const { accessPage } = require('./lib/access-page');
 const { createAdminSession } = require('./lib/admin-session');
@@ -19,6 +20,7 @@ app.use((req, res, next) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   next();
 });
+app.use(securityHeaders);
 const PORT = Number(process.env.PORT || 8787);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
@@ -242,6 +244,7 @@ app.post('/access/logout', express.urlencoded({extended:false}), (req, res) => {
   res.redirect('/access');
 });
 
+app.use(immutableVersionedAssets(versionPublicAssets.versionOf));
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
