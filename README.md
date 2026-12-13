@@ -2,7 +2,7 @@
 
 Jednostavna, self-hosted web aplikacija za prikupljanje porodičnih i genealoških podataka od članova porodice, sa ciljem da se provjereni podaci kasnije ručno unesu u **Gramps**.
 
-**Trenutna verzija: v2.16.1** (izvor verzije je `version` u `package.json`)
+**Trenutna verzija: v2.16.2** (izvor verzije je `version` u `package.json`)
 
 ## Šta aplikacija radi
 
@@ -178,6 +178,13 @@ Privatni receipt linkovi i `/porodica` link funkcionišu kao bearer-linkovi: oso
 # Istorija verzija
 
 Najnovije izmjene su prikazane prve.
+
+## v2.16.2 — 13. 12. 2026
+
+### Zaštita preglednika i keširanje
+- Svi odgovori dobijaju zajednička zaštitna zaglavlja (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP; HSTS preko HTTPS-a). Stranica porodičnog linka i dalje šalje „no-referrer“.
+- CSS i JS čiji URL nosi hash sadržaja (`?v=…`) šalju se kao „immutable“, pa ih telefon ne traži ponovo dok se fajl ne promijeni. Obrazac preuzet iz Moje garaže i Portfolio Trackera.
+- Izgled i ponašanje se ne mijenjaju.
 
 ## v2.16.1 — 18. 11. 2026
 
