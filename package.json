@@ -1,6 +1,6 @@
 {
   "name": "porodicni-unos",
-  "version": "2.16.2",
+  "version": "2.16.3",
   "private": true,
   "description": "Jednostavan javni unos porodicnih podataka za naknadni unos u Gramps.",
   "main": "server.js",
