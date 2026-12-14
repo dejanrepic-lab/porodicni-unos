@@ -2,7 +2,7 @@
 
 Jednostavna, self-hosted web aplikacija za prikupljanje porodičnih i genealoških podataka od članova porodice, sa ciljem da se provjereni podaci kasnije ručno unesu u **Gramps**.
 
-**Trenutna verzija: v2.16.2** (izvor verzije je `version` u `package.json`)
+**Trenutna verzija: v2.16.3** (izvor verzije je `version` u `package.json`)
 
 ## Šta aplikacija radi
 
@@ -179,6 +179,10 @@ Privatni receipt linkovi i `/porodica` link funkcionišu kao bearer-linkovi: oso
 
 Najnovije izmjene su prikazane prve.
 
+## v2.16.3 — 14. 12. 2026
+
+- Nova ikonica u stilu ostalih aplikacija: bijela porodica sa zelenim dugmetom „+“ na tamnoplavoj pozadini, bez rubova. Ista je u `dejanrepic-lab/app-icons` (ZimaOS, Homarr). Adrese ikona imaju `?v=3`; na telefonu obriši staru ikonicu s početnog ekrana i dodaj je ponovo.
+
 ## v2.16.2 — 13. 12. 2026
 
 ### Zaštita preglednika i keširanje
@@ -215,7 +219,7 @@ Sve stavke ispod, do „UI osvježenje (mobilni + desktop)“, dio su ove verzij
 ### Admin kao aplikacija (PWA) i ispravne ikone na telefonu
 - Admin se može instalirati kao posebna aplikacija „Porodični unos · Admin“ (Chrome/Android: „Instaliraj aplikaciju“; iPhone: Podijeli → „Dodaj na početni ekran“). Otvara se direktno na `/admin`, u svom prozoru; zapamćena prijava važi i tamo. Javni obrazac ostaje svoja aplikacija koja počinje na `/`.
 - Admin ima mali service worker koji ništa ne kešira (podaci su uvijek svježi); bez mreže prikazuje jasnu poruku umjesto prazne stranice.
-- Ikone na početnom ekranu su preko cijele površine, bez prozirnih uglova i vlastitog okvira (iPhone je prozirne dijelove bojio u crno): obične ikone i iPhone ikona su ista slika kao `porodicni-unos.svg` u `dejanrepic-lab/app-icons` (ZimaOS, Homarr), a Android dobija posebnu „maskable“ ikonu s logom u sigurnoj zoni da ga krug ili kapljica ne odsijeku. Adrese ikona imaju `?v=2` da telefon povuče nove slike. Ako je stara ikona već na početnom ekranu, ukloni je i dodaj ponovo.
+- Ikone na početnom ekranu su preko cijele površine, bez prozirnih uglova i vlastitog okvira (iPhone je prozirne dijelove bojio u crno): obične ikone i iPhone ikona su ista slika kao `porodicni-unos.svg` u `dejanrepic-lab/app-icons` (ZimaOS, Homarr), a Android dobija posebnu „maskable“ ikonu s logom u sigurnoj zoni da ga krug ili kapljica ne odsijeku. Adrese ikona imaju `?v=3` da telefon povuče nove slike. Ako je stara ikona već na početnom ekranu, ukloni je i dodaj ponovo.
 - PWA oznake su sada direktno u stranicama. Uklonjena je skripta `scripts/prepare-pwa.js`, koja ih je pri izgradnji Docker image-a ubacivala na pogrešno mjesto (admin nikad nije dobio manifest) i mijenjala tekst podnožja obrasca.
 
 ### Jasniji natpis u podnožju obrasca
